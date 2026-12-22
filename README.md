@@ -9,3 +9,9 @@ Endpoints: `GET /api/health`, `POST/GET /api/docs`, `GET /api/search?q=`, `GET /
 Run: `pip install flask pytest && python -m pytest -q && python app.py`
 
 On the free Vercel deploy the SQLite file is in `/tmp`, so documents reset when the instance recycles.
+
+## Check the demo
+
+[Open the service health check](https://notefinder-api.vercel.app/api/health). Use fictional examples only. The hosted database is temporary.
+
+Send both title and body as strings. Invalid documents return HTTP 400 before indexing.

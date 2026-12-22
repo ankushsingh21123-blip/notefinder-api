@@ -51,3 +51,10 @@ def test_doc_validation(c):
 
 def test_list_docs(c):
     assert len(c.get("/api/docs").get_json()) == 4
+
+
+def test_reject_non_text_without_indexing_it(c):
+    before = c.get("/api/docs").get_json()
+    for payload in [["x"], {"title": None, "body": "body"}, {"title": "title", "body": ["x"]}]:
+        assert c.post("/api/docs", json=payload).status_code == 400
+    assert c.get("/api/docs").get_json() == before

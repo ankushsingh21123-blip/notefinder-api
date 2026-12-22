@@ -72,8 +72,10 @@ def create_app(db_path=None):
 
     @app.post("/api/docs")
     def add_doc():
-        d = request.get_json(silent=True) or {}
-        title, body = str(d.get("title", "")).strip(), str(d.get("body", "")).strip()
+        d = request.get_json(silent=True)
+        if not isinstance(d, dict) or not all(isinstance(d.get(key), str) for key in ("title", "body")):
+            return err("title and body must be strings")
+        title, body = d["title"].strip(), d["body"].strip()
         if not title or len(title) > 120 or not body or len(body) > 5000:
             return err("title (max 120) and body (max 5000) required")
         cur = db().execute("INSERT INTO docs(title,body) VALUES (?,?)", (title, body))
